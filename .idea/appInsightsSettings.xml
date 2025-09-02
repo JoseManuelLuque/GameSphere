@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.jluqgon214.gamesphere" />
+                  <option name="mobileSdkAppId" value="1:828327591762:android:9e8d95b89a8b14ce4dc48b" />
+                  <option name="projectId" value="gamesphere-17a47" />
+                  <option name="projectNumber" value="828327591762" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

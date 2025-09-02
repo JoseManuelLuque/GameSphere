@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "828327591762",
+    "project_id": "gamesphere-17a47",
+    "storage_bucket": "gamesphere-17a47.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828327591762:android:9e8d95b89a8b14ce4dc48b",
+        "android_client_info": {
+          "package_name": "com.jluqgon214.gamesphere"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZGc6mwQKi_DIh9Zcc8WlXnZa1dPTQSGA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
