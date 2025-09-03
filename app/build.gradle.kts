@@ -29,6 +29,23 @@ android {
                 "proguard-rules.pro"
             )
         }
+        getByName("debug") {
+            // ... otras configuraciones de debug ...
+            buildConfigField("String", "TWITCH_CLIENT_ID", "\"TU_CLIENT_ID_DE_TWITCH_AQUI\"")
+            buildConfigField("String", "TWITCH_CLIENT_SECRET", "\"TU_CLIENT_SECRET_DE_TWITCH_AQUI\"")
+        }
+        getByName("release") {
+            // ... otras configuraciones de release ...
+            isMinifyEnabled = true // Es bueno habilitar proguard/R8 para ofuscar
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+
+            buildConfigField("String", "TWITCH_CLIENT_ID", "\"0487bhzlxrr5c74t1h9fvfnczk2ldd\"")
+            buildConfigField("String", "TWITCH_CLIENT_SECRET", "\"g0cycyekwq0c1108rg6ccu5t49vbc0\"")
+            // También podrías considerar leerlos desde variables de entorno en tu CI/CD para release
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -39,6 +56,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -64,4 +82,22 @@ dependencies {
     // Firebase Dependencies
     implementation(platform("com.google.firebase:firebase-bom:34.2.0"))
     implementation("com.google.firebase:firebase-analytics")
+
+    // Retrofit
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0") // o converter-moshi
+
+    // OkHttp (para interceptores)
+    implementation("com.squareup.okhttp3:okhttp:4.11.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0") // Muy útil para depurar
+
+    // Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+
+    // ViewModel y LiveData (si aún no los tienes para otras cosas)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0") // para viewModelScope
+
+
 }
