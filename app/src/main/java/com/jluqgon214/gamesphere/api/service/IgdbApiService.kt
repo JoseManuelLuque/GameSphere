@@ -5,6 +5,7 @@ import com.jluqgon214.gamesphere.api.IgdbGame
 import com.jluqgon214.gamesphere.api.IgdbGenre
 import com.jluqgon214.gamesphere.api.IgdbPlatform
 import com.jluqgon214.gamesphere.api.TwitchAuthResponse
+import okhttp3.RequestBody // Importación añadida
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.Field
@@ -14,40 +15,38 @@ import retrofit2.http.POST
 interface IgdbApiService {
 
     // --- Endpoint para obtener el Token de Acceso de Twitch ---
-    @FormUrlEncoded // Indica que los parámetros irán en el cuerpo como x-www-form-urlencoded
-    @POST("https://id.twitch.tv/oauth2/token") // URL completa porque es un dominio diferente
+    @FormUrlEncoded
+    @POST("https://id.twitch.tv/oauth2/token")
     suspend fun getAuthToken(
         @Field("client_id") clientId: String,
         @Field("client_secret") clientSecret: String,
-        @Field("grant_type") grantType: String = "client_credentials" // Valor fijo
-    ): Response<TwitchAuthResponse> // Respuesta envuelta en Response para verificar el éxito
+        @Field("grant_type") grantType: String = "client_credentials"
+    ): Response<TwitchAuthResponse>
 
 
     // --- Endpoints para la API de IGDB (todos usan POST con cuerpo APICalypse) ---
-    // El baseUrl de Retrofit se encargará de "https://api.igdb.com/v4/"
 
     @POST("games")
     suspend fun getGames(
-        @Body body: String // La consulta APICalypse como una cadena
-    ): Response<List<IgdbGame>> // Esperamos una lista de juegos
+        @Body body: RequestBody // Modificado de String a RequestBody
+    ): Response<List<IgdbGame>>
 
     @POST("genres")
     suspend fun getGenres(
-        @Body body: String
+        @Body body: RequestBody // Modificado de String a RequestBody
     ): Response<List<IgdbGenre>>
 
     @POST("platforms")
     suspend fun getPlatforms(
-        @Body body: String
+        @Body body: RequestBody // Modificado de String a RequestBody
     ): Response<List<IgdbPlatform>>
 
     @POST("covers")
     suspend fun getCovers(
-        @Body body: String
+        @Body body: RequestBody // Modificado de String a RequestBody
     ): Response<List<IgdbCover>>
 
-    // Puedes añadir más endpoints según necesites, por ejemplo, para buscar:
-    // @POST("games") // Sigue siendo el endpoint "games" para búsquedas
-    // suspend fun searchGames(@Body body: String): Response<List<IgdbGame>>
-    // La diferencia estará en la cadena APICalypse que envíes.
+    // Ejemplo para búsquedas si lo necesitas en el futuro:
+    // @POST("games")
+    // suspend fun searchGames(@Body body: RequestBody): Response<List<IgdbGame>>
 }

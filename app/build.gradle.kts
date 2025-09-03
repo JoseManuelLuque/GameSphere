@@ -30,13 +30,11 @@ android {
             )
         }
         getByName("debug") {
-            // ... otras configuraciones de debug ...
-            buildConfigField("String", "TWITCH_CLIENT_ID", "\"TU_CLIENT_ID_DE_TWITCH_AQUI\"")
-            buildConfigField("String", "TWITCH_CLIENT_SECRET", "\"TU_CLIENT_SECRET_DE_TWITCH_AQUI\"")
+            buildConfigField("String", "TWITCH_CLIENT_ID", "\"0487bhzlxrr5c74t1h9fvfnczk2ldd\"")
+            buildConfigField("String", "TWITCH_CLIENT_SECRET", "\"g0cycyekwq0c1108rg6ccu5t49vbc0\"")
         }
         getByName("release") {
-            // ... otras configuraciones de release ...
-            isMinifyEnabled = true // Es bueno habilitar proguard/R8 para ofuscar
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -44,7 +42,6 @@ android {
 
             buildConfigField("String", "TWITCH_CLIENT_ID", "\"0487bhzlxrr5c74t1h9fvfnczk2ldd\"")
             buildConfigField("String", "TWITCH_CLIENT_SECRET", "\"g0cycyekwq0c1108rg6ccu5t49vbc0\"")
-            // También podrías considerar leerlos desde variables de entorno en tu CI/CD para release
         }
     }
     compileOptions {
