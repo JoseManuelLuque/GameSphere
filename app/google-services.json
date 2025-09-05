@@ -12,7 +12,20 @@
           "package_name": "com.jluqgon214.gamesphere"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "828327591762-ch66q74vclvk4ubj6ogrtclktpphvngf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jluqgon214.gamesphere",
+            "certificate_hash": "8b2bf5e059920481f16ae1d56d405dd8c5e7bf64"
+          }
+        },
+        {
+          "client_id": "828327591762-q2c3s3anlfv7uipn373g265940ecqdl5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCZGc6mwQKi_DIh9Zcc8WlXnZa1dPTQSGA"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "828327591762-1ukd3ntm9jeo5efn4hogu4n6ako5s3g1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
