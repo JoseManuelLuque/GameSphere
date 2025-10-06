@@ -29,9 +29,6 @@ fun LoginScreen(
         }
     }
 
-    // No es necesario un LaunchedEffect para el error aquí si se maneja con un Text abajo
-    // o si el ViewModel resetea el error en acciones del usuario (como ya se hace)
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -76,7 +73,6 @@ fun LoginScreen(
             Button(
                 onClick = { authViewModel.initiateGoogleSignIn() },
                 modifier = Modifier.fillMaxWidth(),
-                // colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary) // Puedes descomentar para estilo diferente
             ) {
                 Text("Sign in with Google")
             }

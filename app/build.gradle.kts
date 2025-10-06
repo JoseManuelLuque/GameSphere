@@ -103,5 +103,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.9.3")
     implementation(libs.androidx.lifecycle.runtime.ktx) // para viewModelScope
 
+    // Coil para la carga de imágenes
+    implementation("io.coil-kt:coil-compose:2.6.0")
 
 }
